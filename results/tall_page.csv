@@ -1,0 +1,6 @@
+page,megapixels,result,upscale_s,note,source
+800 x 16000,12.8,OK,2.02 (p50 of 5; p95 2.23),"NPU, shipped model, engine level (bench app), generated page, 46 strips",factsheet.md Q13
+800 x 16000 on GPU FP16,12.8,OK,8.33 (p50 of 5),engine level,factsheet.md Q13
+3721 x 5208,19.4,OK,3.8,"engine level, generated page, 512 MB Java heap",factsheet.md Q21
+4000 x 6000,24.0,OK,4.3,engine level,factsheet.md Q21
+4500 x 7000,31.5,out of memory (caught; no crash),,the engine refuses pages over 24 M pixels by design,factsheet.md Q21

@@ -1,0 +1,5 @@
+# The LiteRT export, INT8 quantisation and MediaTek AOT compile (training/export/). Versions as used for weights/.
+litert-torch==0.10.0
+ai-edge-litert==2.3.0
+ai-edge-quantizer==0.10.0
+ai-edge-litert-sdk-mediatek==2.3.0

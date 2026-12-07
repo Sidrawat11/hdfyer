@@ -1,0 +1,8 @@
+method,ran_on,psnr_db_all150,psnr_db_139,ssim_all150,ssim_139,lpips_all150,lpips_139,source
+Bicubic,laptop CPU (OpenCV INTER_CUBIC),29.90,30.04,0.9463,0.9473,0.1090,0.1076,factsheet.md Q10
+Teacher: 4x-UltraSharp then Lanczos to 2x,laptop GPU FP16,29.57,29.75,0.9192,0.9208,0.0691,0.0678,factsheet.md Q10
+Student FP32 (qatfin),tablet CPU and GPU,28.37,28.55,0.9262,0.9278,0.1182,0.1161,factsheet.md Q9/Q10
+Student INT8 PTQ,tablet NPU,28.42,28.59,0.9247,0.9264,0.1095,0.1078,factsheet.md Q9
+Student INT8 QAT (shipped),tablet NPU,28.69,28.87,0.9264,0.9280,0.1108,0.1092,factsheet.md Q9/Q10
+Student r2 FP32 (no sharpening finish),tablet GPU FP32,30.61,30.78,0.9394,0.9406,0.0978,0.0964,factsheet.md Q9
+Student r2 INT8 PTQ (no sharpening finish),tablet NPU,30.29,30.45,0.9266,0.9277,0.0969,0.0955,factsheet.md Q9

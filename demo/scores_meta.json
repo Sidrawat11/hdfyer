@@ -1,0 +1,17 @@
+{
+ "pyiqa": "0.1.17",
+ "torch": "2.15.0+cpu",
+ "metrics": {
+  "musiq": "pyiqa 'musiq' (KonIQ-10k weights), higher is better",
+  "niqe": "pyiqa 'niqe', lower is better",
+  "psnr": "pyiqa 'psnr' on RGB",
+  "ssim": "pyiqa 'ssim' (luma)",
+  "lpips": "pyiqa 'lpips' (AlexNet, v0.1), lower is better"
+ },
+ "versions": {
+  "pyiqa": "0.1.17",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.4",
+  "pillow": "13.0.0"
+ }
+}

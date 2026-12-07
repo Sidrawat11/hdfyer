@@ -1,0 +1,54 @@
+# build outputs
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# generated or local data: never committed
+training/data/
+training/models/
+training/runs/
+training/outputs/
+training/cache/
+bench/results/
+# the model files are fetched (weights/fetch_weights.sh) or downloaded by the app; the JSON metadata next to them is committed
+engine/engine-npu/src/main/assets/*.tflite
+weights/*.tflite
+weights/*.onnx
+# demo: raw screen recordings, rendered videos (they go to the release) and working files stay local
+demo/video/
+demo/work/
+# release signing material never lives in the repository
+*.jks
+*.keystore
+keystore.properties
+
+# page images, chapters and anything derived from them: never committed. Exceptions: charts drawn from numbers, and
+# the demo figures/GIF made from openly licensed images (see demo/ATTRIBUTION.md)
+*.cbz
+*.cbr
+*.zip
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.jxl
+*.png
+!results/charts/*.png
+!demo/figures/*.webp
+!demo/figures/*.png
+!demo/*.gif
+
+# weights other than the shipped INT8 files
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.engine

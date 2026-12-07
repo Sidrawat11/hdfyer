@@ -1,0 +1,27 @@
+HDFyer
+Copyright 2026 Parth Rawat
+
+The code in this repository is licensed under the Apache License, Version 2.0 (LICENSE).
+The model weights (published as GitHub Release assets, described in weights/) are licensed separately under
+CC BY-NC-SA 4.0 (weights/LICENSE.md). The demo images and video are covered by demo/ATTRIBUTION.md.
+
+Third-party pieces included or depended on:
+
+The model weights are derived from:
+  - IllustrationJaNai V3 (2x SPAN-S), by the-database. CC BY-NC 4.0. Used as the starting weights.
+    https://github.com/the-database/MangaJaNai/releases/tag/3.0.0
+  - 4x-UltraSharp, by Kim2091. CC BY-NC-SA 4.0. Used as the teacher for distillation.
+    https://huggingface.co/Kim2091/UltraSharp
+  See weights/LICENSE.md for the required attribution.
+
+tools/vastrun/ is part of this project (Apache License 2.0). It drives the vastai command-line client (MIT).
+
+Libraries the code depends on (not included): LiteRT and LiteRT's MediaTek NPU runtime and AOT SDK (Google,
+Apache License 2.0; the MediaTek runtime carries its own terms), ai-edge-quantizer and litert-torch (Google,
+Apache License 2.0), Kotlin and kotlinx.coroutines (JetBrains, Apache License 2.0), PyTorch (BSD-3-Clause),
+spandrel (MIT; it also implements the SPAN architecture, Wan et al., CVPR Workshops 2024), OpenCV (Apache
+License 2.0), NumPy (BSD-3-Clause), TensorRT (NVIDIA, proprietary licence, optional), matplotlib (PSF-based),
+tqdm (MIT/MPL-2.0), imagesize (MIT).
+
+The Gradle wrapper (engine/, bench/ and demo-app/: gradle/wrapper, gradlew, gradlew.bat) is from Gradle,
+Apache License 2.0.

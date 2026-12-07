@@ -1,0 +1,17 @@
+{
+ "_about": "The models the engine can run (HdModel). finish_baked: the model was trained to produce the finished look itself, so the engine skips the CPU finish for it.",
+ "exp23": {
+  "label": "Exp 23 (finish baked)",
+  "finish_baked": true,
+  "int8": "hdfyer-2x-s-qatfin-qr",
+  "fp16": "hdfyer-2x-s-qatfin",
+  "source": "training/ Exp 23: QAT INT8 fine-tune toward the finished teacher (best checkpoint at step 29772); INT8 exported with its QAT activation ranges (training/export/quantize_int8.py --ranges-from)"
+ },
+ "exp22": {
+  "label": "Exp 22 + finish",
+  "finish_baked": false,
+  "int8": "hdfyer-2x-s-qat-qr",
+  "fp16": "hdfyer-2x-s-qat",
+  "source": "training/ Exp 22: QAT INT8 fine-tune of r2; INT8 re-exported with its QAT activation ranges; the CPU finish runs after it (its weights are not published)"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "recipe": "ai_edge_quantizer static_wi8_ai8 (MIN_MAX_UNIFORM_QUANT), float I/O",
+ "files": {
+  "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8.tflite": {
+   "bytes": 484144,
+   "input": {
+    "dtype": "int8",
+    "scale": 0.003921568859368563,
+    "zero_point": -128
+   },
+   "output": {
+    "dtype": "int8",
+    "scale": 0.006690947338938713,
+    "zero_point": -74
+   }
+  },
+  "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8.tflite": {
+   "bytes": 484144,
+   "input": {
+    "dtype": "int8",
+    "scale": 0.003921568859368563,
+    "zero_point": -128
+   },
+   "output": {
+    "dtype": "int8",
+    "scale": 0.006690947338938713,
+    "zero_point": -74
+   }
+  },
+  "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8.tflite": {
+   "bytes": 484144,
+   "input": {
+    "dtype": "int8",
+    "scale": 0.003921568859368563,
+    "zero_point": -128
+   },
+   "output": {
+    "dtype": "int8",
+    "scale": 0.006690947338938713,
+    "zero_point": -74
+   }
+  }
+ }
+}

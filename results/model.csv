@@ -1,0 +1,11 @@
+item,value,source
+architecture,"SPAN S, 48 channels, 2x",factsheet.md Q6
+parameters_as_trained,2221140,factsheet.md Q6
+parameters_folded (what runs),410700,factsheet.md Q6; training/export/export_onnx.py output
+multiply_accumulates_per_384x800_strip,about 126 G (conv layers only),factsheet.md Q6
+file_bytes_fp32_tflite,1684600,factsheet.md Q6
+file_bytes_fp16_tflite,872448,factsheet.md Q6
+file_bytes_int8_tflite,484144,factsheet.md Q6; weights/MANIFEST.json
+file_bytes_int8_compiled_mt6989,559056,factsheet.md Q6; weights/MANIFEST.json
+npu_ops,"74 of 74 in 1 partition, at all three widths",factsheet.md Q15; weights/compile_report.json
+teacher,"4x-UltraSharp, 16,697,987 parameters",factsheet.md Q5

@@ -1,0 +1,7 @@
+backend,model,p50_ms,p95_ms,p99_ms,pages,note,source
+NPU,INT8 QAT (shipped),137,316,338,150,"upscale only, pipelined; 3.6 strips per page on average",factsheet.md Q12
+NPU,INT8 PTQ,138,337,352,150,,factsheet.md Q12
+GPU,FP16,554,1283,1358,150,,factsheet.md Q12
+GPU,FP32,1364,3212,3432,150,,factsheet.md Q12
+CPU,INT8 QAT,2633,6635,6650,150,,factsheet.md Q12
+CPU,FP32,12859,33821,34223,150,,factsheet.md Q12

@@ -1,0 +1,61 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  clean:
+    name: clean (no pages, names or personal data, whole history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: check_clean.sh --history
+        env:
+          # optional repository secret: newline-separated series / source names. Without it, the vocabulary,
+          # personal-data, image and identity rules still run; the full blocklist runs locally (pre-commit hook).
+          HDFYER_BLOCKLIST: ${{ secrets.HDFYER_BLOCKLIST }}
+          HDFYER_IDENTITY: "Parth Rawat <63117288+Sidrawat11@users.noreply.github.com>"
+        run: scripts/check_clean.sh --history
+      - name: gitleaks (whole history)
+        run: |
+          curl -sSfL -o gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          tar xzf gl.tgz gitleaks && rm gl.tgz
+          ./gitleaks git . --no-banner --redact -v
+
+  engine:
+    name: engine JVM tests, AAR and demo app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: test and build
+        working-directory: engine
+        run: ./gradlew --no-daemon :core:test :engine-npu:assembleRelease
+      - name: demo app (debug build; the release build is signed locally)
+        working-directory: demo-app
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+  training:
+    name: training smoke test (CPU, no data)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r training/requirements.txt
+      - name: tests
+        working-directory: training
+        run: python -m tests.run_all

@@ -1,0 +1,17 @@
+backend,model,width,p50_ms,p95_ms,p99_ms,runs,source
+NPU,INT8 QAT (shipped; AOT for MT6989),720,69.0,76.4,79.0,300,factsheet.md Q12
+NPU,INT8 QAT (shipped; AOT for MT6989),800,79.2,85.6,90.0,300,factsheet.md Q12
+NPU,INT8 QAT (shipped; AOT for MT6989),876,86.1,93.4,96.5,300,factsheet.md Q12
+NPU,INT8 PTQ (AOT),720,70.0,77.1,82.1,300,factsheet.md Q12
+NPU,INT8 PTQ (AOT),800,78.9,84.9,88.6,300,factsheet.md Q12
+NPU,INT8 PTQ (AOT),876,85.3,91.7,94.4,300,factsheet.md Q12
+GPU,FP16 (fallback),720,158.8,178.8,183.9,300,factsheet.md Q12
+GPU,FP16 (fallback),800,198.6,216.6,218.9,300,factsheet.md Q12
+GPU,FP16 (fallback),876,225.7,243.9,249.5,300,factsheet.md Q12
+GPU,FP32,720,416.1,445.7,455.5,300,factsheet.md Q12
+GPU,FP32,800,503.7,522.5,529.9,300,factsheet.md Q12
+GPU,FP32,876,495.4,528.3,568.9,300,factsheet.md Q12
+CPU,INT8 QAT (XNNPACK; last fallback),720,849.3,857.7,862.1,300,factsheet.md Q12
+CPU,INT8 QAT (XNNPACK; last fallback),800,941.7,950.0,953.8,300,factsheet.md Q12
+CPU,INT8 QAT (XNNPACK; last fallback),876,1031.9,1040.6,1046.1,300,factsheet.md Q12
+CPU,FP32,800,4366,4378,4391,300,factsheet.md Q12

@@ -1,0 +1,80 @@
+{
+ "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8": {
+  "source": "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8.tflite",
+  "source_ops": {
+   "CONV_2D": 22,
+   "LOGISTIC": 18,
+   "MUL": 18,
+   "SUB": 6,
+   "ADD": 6,
+   "QUANTIZE": 3,
+   "CONCATENATION": 1
+  },
+  "target": "MediaTek MT6989",
+  "compile_s": 0.4,
+  "report": "MediaTek_MT6989\n==========================\nPartition Stats:\nSubgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.\n\n",
+  "outputs": [
+   {
+    "file": "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8_MediaTek_MT6989.tflite",
+    "bytes": 559056,
+    "partition_stats": "Subgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.",
+    "ops": {
+     "DISPATCH_OP": 1
+    }
+   }
+  ],
+  "ok": true
+ },
+ "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8": {
+  "source": "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8.tflite",
+  "source_ops": {
+   "CONV_2D": 22,
+   "LOGISTIC": 18,
+   "MUL": 18,
+   "SUB": 6,
+   "ADD": 6,
+   "QUANTIZE": 3,
+   "CONCATENATION": 1
+  },
+  "target": "MediaTek MT6989",
+  "compile_s": 0.3,
+  "report": "MediaTek_MT6989\n==========================\nPartition Stats:\nSubgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.\n\n",
+  "outputs": [
+   {
+    "file": "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8_MediaTek_MT6989.tflite",
+    "bytes": 559056,
+    "partition_stats": "Subgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.",
+    "ops": {
+     "DISPATCH_OP": 1
+    }
+   }
+  ],
+  "ok": true
+ },
+ "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8": {
+  "source": "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8.tflite",
+  "source_ops": {
+   "CONV_2D": 22,
+   "LOGISTIC": 18,
+   "MUL": 18,
+   "SUB": 6,
+   "ADD": 6,
+   "QUANTIZE": 3,
+   "CONCATENATION": 1
+  },
+  "target": "MediaTek MT6989",
+  "compile_s": 0.3,
+  "report": "MediaTek_MT6989\n==========================\nPartition Stats:\nSubgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.\n\n",
+  "outputs": [
+   {
+    "file": "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8_MediaTek_MT6989.tflite",
+    "bytes": 559056,
+    "partition_stats": "Subgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.",
+    "ops": {
+     "DISPATCH_OP": 1
+    }
+   }
+  ],
+  "ok": true
+ }
+}

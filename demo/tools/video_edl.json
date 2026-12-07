@@ -1,0 +1,135 @@
+{
+ "_about": "Edit list for edit_video.py. Live numbers: each 'NPU · N ms' caption is the 'Total' line of the stats card shown at the end of the same clip (shot2 340 ms, shot3 188 ms, shot4 187 ms). The only other number is the labelled benchmark figure (results/energy_per_page.csv).",
+ "segments": [
+  {
+   "clip": "shot2.mp4",
+   "start": 2.6,
+   "end": 4.7,
+   "crop": [
+    426,
+    838,
+    900,
+    1125
+   ],
+   "caption": "Comic & image upscaling\n100% on-device",
+   "sweep_start": 2.667
+  },
+  {
+   "clip": "shot1.mp4",
+   "start": 1.5,
+   "end": 3.7,
+   "crop": [
+    945,
+    120,
+    760,
+    950
+   ],
+   "blur": [
+    880,
+    90,
+    170,
+    150
+   ],
+   "caption": "Airplane mode. No cloud."
+  },
+  {
+   "clip": "shot2.mp4",
+   "start": 2.4,
+   "end": 10,
+   "hold": 1.0,
+   "crop": [
+    0,
+    400,
+    1752,
+    2190
+   ],
+   "caption": "NPU · 340 ms",
+   "sweep_start": 2.667
+  },
+  {
+   "clip": "shot3.mp4",
+   "start": 2.35,
+   "end": 10,
+   "hold": 1.0,
+   "crop": [
+    0,
+    400,
+    1752,
+    2190
+   ],
+   "caption": "NPU · 188 ms",
+   "sweep_start": 2.483
+  },
+  {
+   "clip": "shot4.mp4",
+   "start": 2.35,
+   "end": 10,
+   "hold": 1.0,
+   "crop": [
+    0,
+    400,
+    1752,
+    2190
+   ],
+   "caption": "NPU · 187 ms",
+   "sweep_start": 2.5
+  },
+  {
+   "card": [
+    [
+     "0.66 J per page",
+     72
+    ],
+    [
+     "(benchmark average, 150 test pages)",
+     34
+    ]
+   ],
+   "duration": 2.2
+  },
+  {
+   "card": [
+    [
+     "github.com/Sidrawat11/hdfyer",
+     50
+    ],
+    [
+     "Images: Karlisson M. Bezerra / Hacktoon (CC BY 4.0),",
+     28
+    ],
+    [
+     "bevouliin.com (CC0), Jaggery via Geograph (CC BY-SA 2.0).",
+     28
+    ],
+    [
+     "Published at low resolution, upscaled 2x.",
+     28
+    ],
+    [
+     "Includes CC BY-SA material;",
+     28
+    ],
+    [
+     "this video is licensed CC BY-SA 4.0.",
+     28
+    ]
+   ],
+   "duration": 3.5
+  }
+ ],
+ "gif": {
+  "clip": "shot3.mp4",
+  "start": 1.05,
+  "end": 5.55,
+  "hold": 2.0,
+  "crop": [
+   276,
+   650,
+   1200,
+   1500
+  ],
+  "width": 480,
+  "sweep_start": 2.483
+ },
+ "_labels": "sweep_start: source time the app starts the slider sweep (the zoomed frame appears, then 1.5 s): measured from frame differences, checked against a mid-sweep frame (slider at half width 1.0 s later)."
+}

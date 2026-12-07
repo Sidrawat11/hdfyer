@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vastrun"
+version = "0.1.0"
+description = "Rent a Vast.ai GPU, run one job on it, bring the results home, always destroy it."
+readme = "README.md"
+requires-python = ">=3.10"
+# The runner drives the vastai CLI; its API key stays in vastai's own config, never here.
+dependencies = ["vastai>=1.8"]
+
+[tool.setuptools]
+packages = ["vastrun"]

@@ -1,0 +1,6 @@
+step,ms_p50,what,source
+prepare,16.4,"copy the float window, quantise to INT8 on 4 CPU threads, write into LiteRT's input buffer",factsheet.md Q14
+inference,40.5,CompiledModel.run on the NPU,factsheet.md Q14
+transfer_out,10.9,read LiteRT's output buffer into the app,factsheet.md Q14
+post_processing,10.7,dequantise + 2x pixel shuffle,factsheet.md Q14
+total,79.2,"one 384 x 800 strip, serial, shipped NPU model",factsheet.md Q14

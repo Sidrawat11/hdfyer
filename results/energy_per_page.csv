@@ -1,0 +1,4 @@
+backend,model,pages,seconds,mean_device_w,energy_per_page_above_idle_j,whole_device_per_page_j,per_strip_above_idle_mj,charge_counter_cross_check,source
+NPU,INT8 QAT (shipped),900,198,5.89,0.66,1.30,183,agrees (1160 J vs 1166 J),factsheet.md Q28
+GPU,FP16,300,199,11.23,5.53,7.46,1540,"differs by about 22 % (about 1740 J vs 2238 J): about 3.9 J per page above idle by the charge counter",factsheet.md Q28
+CPU,INT8,150,464,6.24,10.28,19.30,2867,agrees within 5 %,factsheet.md Q28

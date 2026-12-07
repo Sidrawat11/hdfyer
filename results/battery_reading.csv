@@ -1,0 +1,8 @@
+claim,value,note,source
+HDFyer's added power while reading,about 1 W,"reading forward at a fast scripted pace: 1.05 W (whole device, upscaling on minus off)",battery/summary.md (E - B)
+share of total drain reading forward,about 22 %,in a reading app at a fast scripted pace,battery/summary.md
+share of total drain with back-and-forth scrolling,about 35 %,scrolling back recomputes pages,battery/summary.md (item 3)
+screen and system share,about 59 %,,battery/summary.md (item 1)
+NPU itself,about 0.57 W,,battery/summary.md (item 3a)
+largest share of HDFyer's cost,CPU-side work around the NPU,"decoding, copies, tiles and memory, plus the CPU work around each NPU call",battery/summary.md (items 3b + 3d)
+drain at a real reading pace,NOT MEASURED,,battery/summary.md

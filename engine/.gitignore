@@ -1,0 +1,8 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# model files are copied in from ../weights by ../weights/install_assets.sh; the JSON metadata there is committed
+/engine-npu/src/main/assets/*.tflite

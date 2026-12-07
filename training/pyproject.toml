@@ -1,0 +1,15 @@
+# Makes the hdfyer package installable in place (pip install -e training/). Dependencies: requirements*.txt
+# (torch is installed first, from the index that fits the machine).
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hdfyer"
+version = "0.1.0"
+description = "HDFyer: a 2x upscaler for low-resolution comic and webtoon pages (training, export, desktop pipeline)"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+
+[tool.setuptools.packages.find]
+include = ["hdfyer*"]

@@ -1,0 +1,6 @@
+set,style,psnr_db,lpips,bicubic_lpips,teacher_lpips,source
+A,soft pastel painted,28.92,0.058,,,factsheet.md Q10
+B,clean modern line art,28.39,0.048,,,factsheet.md Q10
+C,sharp action line art,30.21,0.045,,,factsheet.md Q10
+D,gritty texture overlay,30.25,0.319,0.224,0.145,factsheet.md Q10
+E,heavy gradients,25.68,0.083,,,factsheet.md Q10

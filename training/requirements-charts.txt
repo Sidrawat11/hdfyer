@@ -1,0 +1,2 @@
+# results/make_charts.py only
+matplotlib>=3.8

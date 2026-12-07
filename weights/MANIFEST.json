@@ -1,0 +1,173 @@
+{
+ "model": "hdfyer-2x-s-qatfin-qr",
+ "what": "HDFyer 2x upscaler: SPAN S (48 channels, about 0.41 M parameters after folding), distilled from 4x-UltraSharp, quantisation-aware fine-tuned for INT8 with the finish (edge-masked unsharp mask + near-black cleanup) baked in (Exp 23), exported with the activation ranges it was trained with (-qr).",
+ "licence": "CC-BY-NC-SA-4.0 (see LICENSE.md)",
+ "interface": {
+  "input": "one 384-row strip, RGB, NHWC, int8 (real = (q - zero_point) * scale, i.e. [0, 1] floats)",
+  "output": "12 channels per input pixel (v2raw: the network without its final DEPTH_TO_SPACE); the caller interleaves them into the 2x strip (2 x 2 x 3), see engine/core Int8Codec",
+  "widths": "720 / 800 / 876: the engine's width buckets; wider pages are tiled across with 32-px overlaps",
+  "strip": "384 rows, stepping 352 (32-row overlaps blended linearly)"
+ },
+ "provenance": {
+  "architecture": "SPAN S, 2x (spandrel 0.4.2)",
+  "init": "2x_IllustrationJaNai_V3detail_SPAN_S_40k (IllustrationJaNai V3 by the-database, CC BY-NC 4.0)",
+  "distilled_from": "4x-UltraSharp by Kim2091, CC BY-NC-SA 4.0 (strips stitched, Lanczos-halved to 2x)",
+  "training": "Exp 16 run 2 (distillation, 548 pages) -> Exp 22 (QAT INT8) -> Exp 23 (QAT INT8 toward the finished teacher), best checkpoint at step 29772 of 39242",
+  "export": "training/export: export_tflite.py --variants v2raw (FP32) -> quantize_int8.py --ranges-from <qat checkpoint> (ai_edge_quantizer static_wi8_ai8, activation ranges from the QAT checkpoint) -> compile_npu.py (ai-edge-litert-sdk-mediatek 2.3.0)",
+  "quality": "results/quality.csv (150 test pages, shrunk 2x and upscaled back; PSNR / SSIM / LPIPS)"
+ },
+ "files": [
+  {
+   "file": "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8.tflite",
+   "bytes": 484144,
+   "sha256": "bb33ea2b1b3a2b1ce1eba9211469254ca936e7590db4781e3806339f3ed7df4a",
+   "input_shape": [
+    1,
+    384,
+    720,
+    3
+   ],
+   "output_shape": [
+    1,
+    384,
+    720,
+    12
+   ],
+   "dtype": "int8",
+   "input_quant": {
+    "dtype": "int8",
+    "scale": 0.003921568859368563,
+    "zero_point": -128
+   },
+   "output_quant": {
+    "dtype": "int8",
+    "scale": 0.006690947338938713,
+    "zero_point": -74
+   },
+   "runs_on": "NPU (compiled on the device on first use), or CPU",
+   "engine_variant": "RAW_QATFIN_INT8_JIT / RAW_QATFIN_INT8_CPU",
+   "cpu_check_vs_own_fp32_psnr_db": [
+    32.73,
+    35.24,
+    33.27,
+    34.54,
+    33.58
+   ]
+  },
+  {
+   "file": "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8_MediaTek_MT6989.tflite",
+   "bytes": 559056,
+   "sha256": "55bc589e0e53632263a8fabf4123f29f551a1ca93b3985f9034909b4a9088067",
+   "compiled_from": "hdfyer-2x-s-qatfin-qr_384x720_v2raw_int8.tflite",
+   "target": "MediaTek MT6989 (Dimensity 9300 / 9300+)",
+   "partition_stats": "Subgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.",
+   "runs_on": "NPU, compiled ahead of time",
+   "engine_variant": "RAW_QATFIN_INT8_AOT"
+  },
+  {
+   "file": "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8.tflite",
+   "bytes": 484144,
+   "sha256": "dce6e7d9db16099ad4a50b1e92d7bccc95d229c9e1fb818787ee6d98318a1f41",
+   "input_shape": [
+    1,
+    384,
+    800,
+    3
+   ],
+   "output_shape": [
+    1,
+    384,
+    800,
+    12
+   ],
+   "dtype": "int8",
+   "input_quant": {
+    "dtype": "int8",
+    "scale": 0.003921568859368563,
+    "zero_point": -128
+   },
+   "output_quant": {
+    "dtype": "int8",
+    "scale": 0.006690947338938713,
+    "zero_point": -74
+   },
+   "runs_on": "NPU (compiled on the device on first use), or CPU",
+   "engine_variant": "RAW_QATFIN_INT8_JIT / RAW_QATFIN_INT8_CPU",
+   "cpu_check_vs_own_fp32_psnr_db": [
+    33.0,
+    35.46,
+    33.1,
+    34.49,
+    33.87
+   ]
+  },
+  {
+   "file": "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8_MediaTek_MT6989.tflite",
+   "bytes": 559056,
+   "sha256": "492d5a6a918d37c5a33e683196de9573363be20c5ead62f28ae7c555c67db908",
+   "compiled_from": "hdfyer-2x-s-qatfin-qr_384x800_v2raw_int8.tflite",
+   "target": "MediaTek MT6989 (Dimensity 9300 / 9300+)",
+   "partition_stats": "Subgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.",
+   "runs_on": "NPU, compiled ahead of time",
+   "engine_variant": "RAW_QATFIN_INT8_AOT"
+  },
+  {
+   "file": "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8.tflite",
+   "bytes": 484144,
+   "sha256": "5625acbba8a14dbf3249f2ec8c0ddb00d3e6cec69ffbfdd08848cb2410135b33",
+   "input_shape": [
+    1,
+    384,
+    876,
+    3
+   ],
+   "output_shape": [
+    1,
+    384,
+    876,
+    12
+   ],
+   "dtype": "int8",
+   "input_quant": {
+    "dtype": "int8",
+    "scale": 0.003921568859368563,
+    "zero_point": -128
+   },
+   "output_quant": {
+    "dtype": "int8",
+    "scale": 0.006690947338938713,
+    "zero_point": -74
+   },
+   "runs_on": "NPU (compiled on the device on first use), or CPU",
+   "engine_variant": "RAW_QATFIN_INT8_JIT / RAW_QATFIN_INT8_CPU",
+   "cpu_check_vs_own_fp32_psnr_db": [
+    33.35,
+    35.67,
+    33.14,
+    35.13,
+    34.15
+   ]
+  },
+  {
+   "file": "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8_MediaTek_MT6989.tflite",
+   "bytes": 559056,
+   "sha256": "b79a548b4e74838f6fe2ea1b01017007dbbf06557c97efc322c0d66d2458e1dd",
+   "compiled_from": "hdfyer-2x-s-qatfin-qr_384x876_v2raw_int8.tflite",
+   "target": "MediaTek MT6989 (Dimensity 9300 / 9300+)",
+   "partition_stats": "Subgraph 0 fully compiled:\t74 / 74 ops offloaded to 1 partitions.",
+   "runs_on": "NPU, compiled ahead of time",
+   "engine_variant": "RAW_QATFIN_INT8_AOT"
+  }
+ ],
+ "also_needed_at_run_time": [
+  "int8_manifest.json (input/output quantisation, read by the engine's QuantTable)",
+  "../engine/engine-npu/models.json"
+ ],
+ "not_included": "the FP16 export used by the engine's GPU fallback (RAW_QATFIN_FP16_GPU); on a device without the MediaTek NPU the chain falls through to CPU INT8",
+ "also_released": {
+  "file": "hdfyer-2x-s-qatfin_fp32.onnx",
+  "what": "the same model (QAT weights) in FP32, NCHW, dynamic height and width, 2x pixel shuffle inside; training/export/export_onnx.py",
+  "sha256": "fbe7d3463b9b53d0c2573177a185358931d86423667e765a00e490eda714bc9a",
+  "bytes": 1656300
+ }
+}

@@ -1,0 +1,22 @@
+# AGP 8.13 needs Gradle 8.13+ (wrapper: 8.14.3); Kotlin 2.2.20 supports Gradle up to 8.14.
+[versions]
+agp = "8.13.0"
+kotlin = "2.2.20"
+coroutines = "1.10.2"
+# LiteRT 2.x: the CompiledModel API and MediaTek's NeuroPilot runtime
+litert2 = "2.3.0"
+junit = "4.13.2"
+
+[libraries]
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+litert2 = { group = "com.google.ai.edge.litert", name = "litert", version.ref = "litert2" }
+litert2-gpu = { group = "com.google.ai.edge.litert", name = "litert-gpu", version.ref = "litert2" }
+litert2-npu-mediatek = { group = "com.google.ai.edge.litert", name = "litert-npu-runtime-mediatek", version.ref = "litert2" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

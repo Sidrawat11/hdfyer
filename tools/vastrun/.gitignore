@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+/dist/
+.venv/
+# never commit keys or skip lists from a real machine
+*.pem
+id_*
+skip_machines.json

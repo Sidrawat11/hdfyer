@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- the background inference load for the scroll and battery tests runs in a foreground service, so the system
+         neither freezes nor throttles it while the demo reader is in front -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <application android:label="HDFyer NPU bench" android:largeHeap="true" android:theme="@android:style/Theme.Material.NoActionBar">
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- exported so `adb shell am start-foreground-service` (bench_reader.sh) can start it; a bench-only app -->
+        <service android:name=".LoadService" android:exported="true" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="benchmark: background inference load" />
+        </service>
+    </application>
+</manifest>
